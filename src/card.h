@@ -5,6 +5,7 @@ typedef enum
 {
     MAJOR_ARCANA,
     MINOR_ARCANA,
+    EMPTY,
 } Card_Type;
 
 typedef enum

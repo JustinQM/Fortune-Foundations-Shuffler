@@ -11,9 +11,17 @@ Board
 
 */
 
+typedef enum
+{
+   MAJOR_ARCANA_STACK,
+   MINOR_ARCANA_STACK,
+   TABLEU_STACK,
+} Stack_Type;
+
 #define MAX_STACK_SIZE 50
 typedef struct
 {
+    Stack_Type type;
     int stack_size;
     Card cards[MAX_STACK_SIZE];
 } Stack;
@@ -34,6 +42,8 @@ typedef struct
 typedef struct
 {
     Stack stacks[MINOR_FOUNDATION_STACKS];
+    Card freecell;
+    bool is_freecell_in_use;
 } Minor_Foundation;
 
 typedef struct
@@ -47,6 +57,6 @@ typedef struct
 //Functions
 void stack_push(Stack* s, Card card);
 Card stack_pop(Stack* s);
-Board init_board(void);
-
+Board* init_board(void);
+bool legal_move(Board board, Stack_Type src_kind, int src_idx, Stack_Type dst_kind, int dst_idx);
 #endif //GAME_H
